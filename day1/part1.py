@@ -1,5 +1,4 @@
-import functools
-import operator
+import math
 from collections import defaultdict
 
 
@@ -8,7 +7,7 @@ def main(part1):
     occurrences = defaultdict(lambda: 0)
     for i in input:
         occurrences[i] += 1
-    return functools.reduce(operator.mul, [int(x) for x in sorted(occurrences, key=occurrences.get, reverse=part1)[:3]], 1)
+    return math.prod([int(x) for x in sorted(occurrences, key=occurrences.get, reverse=part1)[:3]])
 
 print(main(True))
 print(main(False))
